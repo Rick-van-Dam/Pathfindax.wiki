@@ -8,3 +8,6 @@ Pathfindax is a framework to make it easier to get from A to B. The project is c
 So even if you are not using duality it is still possible to use pathfindax.
 
 However the main goal was to add pathfinding support to duality and as such any examples here will be using duality.
+
+So how does 'pathfinding' looks like? Below you can see a animated example of pathfindax in combination with duality and tilemaps:
+![](https://camo.githubusercontent.com/b554607c7850dc959a709052421be2317881cb3f/68747470733a2f2f7a697070792e6766796361742e636f6d2f4269746573697a6564457863697461626c6548796472612e676966)
