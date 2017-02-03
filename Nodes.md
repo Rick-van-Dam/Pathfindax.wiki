@@ -2,12 +2,12 @@ A normal game world is not directly suited for pathfinding. In order to use algo
 
 
 
-`	public interface INode<T> : INode
-		where T : INode
-	{
-		/// <summary>
-		/// The connections to other nodes.
-		/// </summary>
-		IList<T> Connections { get; set; }
-	}
+`	public interface INode<T> : INode  
+		where T : INode  
+	{  
+		/// <summary>  
+		/// The connections to other nodes.  
+		/// </summary>  
+		IList<T> Connections { get; set; }  
+	}  
 `
