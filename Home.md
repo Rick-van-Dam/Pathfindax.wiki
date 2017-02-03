@@ -6,3 +6,5 @@ Pathfindax is a framework to make it easier to get from A to B. The project is c
 *  Pathfindax.Duality.Tilemaps: this is a library that makes it possible to use pathfindax with duality tilemaps.
 
 So even if you are not using duality it is still possible to use pathfindax.
+
+However the main goal was to add pathfinding support to duality and as such any examples here will be using duality.
