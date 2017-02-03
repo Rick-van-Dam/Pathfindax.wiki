@@ -9,4 +9,5 @@ A normal game world is not directly suited for pathfinding. In order to use algo
 		/// The connections to other nodes.
 		/// </summary>
 		IList<T> Connections { get; set; }
-	}`
+	}
+`
