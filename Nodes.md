@@ -16,5 +16,7 @@ A normal game world is not directly suited for pathfinding. In order to use algo
 		/// The local world position in the grid.
 		/// </summary>
 		PositionF Position { get; }
-	}
+	}`
+
+
 
