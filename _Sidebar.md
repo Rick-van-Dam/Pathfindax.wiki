@@ -3,4 +3,4 @@
 
 
 **Tutorials**
-  * [[Getting Started]]
+  * [[Making your own pathfinder]]
