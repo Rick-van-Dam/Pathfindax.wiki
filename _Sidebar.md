@@ -1,6 +1,6 @@
 **Introduction**
   * [[Home]]
-
+  * [[Examples]]
 
 **Tutorials**
   * [[Using pathfindax in duality]]
