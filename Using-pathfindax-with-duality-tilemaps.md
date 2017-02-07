@@ -5,10 +5,3 @@ If you are not using the tilemap plugin you currently have to create the nodegri
 The pathfinder is not accessed directly but by using the RequestPath method of the PathfinderProxy class. If you are only using 1 pathfinder in your scene then you won't need to provide a id as it will find it automatically.
 
 Since finding the path is asynchronously (and multi threaded) so it wont block your game callbacks are used to supply you with the CompletedPath. If no path was found the Path variable will be null.
-
-```
-Public class foo
-{
-
-{
-```
