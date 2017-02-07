@@ -3,5 +3,5 @@
   * [[Examples]]
 
 **Tutorials**
-  * [[Using pathfindax in duality]]
+  * [[Using pathfindax with duality tilemaps]]
   * [[Making your own pathfinder]]
