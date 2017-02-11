@@ -1,3 +1,5 @@
+This tutorial assumes you know how duality tilemaps work. If you do not know this then follow this tutorial first: https://github.com/AdamsLair/duality/wiki/Tilemaps
+
 First create a tilemap. Be sure to add some collision here:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step1.png]]
 
