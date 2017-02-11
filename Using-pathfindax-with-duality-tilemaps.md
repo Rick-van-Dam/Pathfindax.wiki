@@ -16,7 +16,7 @@ Alternatively you could do this manually by using addreference and browse to the
 
 In your component add the following code now:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step5.png]]
-'''cs
+'''
 	public class PathFollowerComponent : Component, ICmpUpdatable, ICmpInitializable
 	{
 		public int TimeBetweenMovements { get; set; }
