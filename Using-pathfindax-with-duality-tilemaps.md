@@ -15,8 +15,20 @@ Now we have the basic scene setup we can move on to some coding. First thing you
 Alternatively you could do this manually by using addreference and browse to the dll's.
 
 In your component add the following code now:
-[[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step5.png]]
 '''
+using System.Linq;
+using Duality.Components;
+using Duality.Components.Renderers;
+using Duality.Input;
+using Duality.Plugins.Pathfindax.PathfindEngine;
+using Pathfindax.Nodes;
+using Pathfindax.PathfindEngine;
+using Pathfindax.Primitives;
+
+namespace Duality.Plugins.Pathfindax.Examples.Components
+{
+	public class PathFollowerComponent : Component, ICmpUpdatable, ICmpInitializable
+	{
 		public int TimeBetweenMovements { get; set; }
 		public byte AgentSize { get; set; }
 		public PathfindaxCollisionCategory CollisionCategory { get; set; }
@@ -86,6 +98,7 @@ In your component add the following code now:
 			DualityApp.Mouse.ButtonDown -= Mouse_ButtonDown;
 		}
 	}
+}
 '''
 
 This will request a path when you click with the mouse button and when that path is solved it will start following it. The TimeBetweenMovements property can be used to slow down the movement so you can better see where it moves. The AgentSize property can be used to calculate a path for a agent that is bigger than 1 node. So a AgentSize of 3 would mean the agent occupies 3 nodes and wont fit in a gap of 1 node.
