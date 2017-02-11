@@ -12,6 +12,7 @@ The TilemapNodeGridGenerator will generate a nodegrid based upon the collisions 
 Now we have the basic scene setup we can move on to some coding. First thing you have to do when you open your project in visual studio is to add references to Pathfindax. You can do this by using nuget:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step4.png]]
 
+Alternatively you could do this manually by using addreference and browse to the dll's.
 
 In your component add the following code now:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step5.png]]
