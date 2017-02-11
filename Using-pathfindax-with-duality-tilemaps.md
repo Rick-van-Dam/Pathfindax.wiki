@@ -1,4 +1,4 @@
-First create a tilemap:
+First create a tilemap. Be sure to add some collision here:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step1.png]]
 
 Then add a TilemapNodeGridGenerator and a AStarPathfinderComponent.
@@ -17,12 +17,12 @@ In your component add the following code now:
 This will request a path when you click with the mouse button and when that path is solved it will start following it. Now add your component to a new gameobject:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step6.png]]
 
-Also since its nice to actually see something and we need a position add a spriterenderer and a transform to this gameobject.
-
-We still do not have a camera in our scene so add this too and position it so you can see the tilemap:
+Also since its nice to actually see something and we need a position add a spriterenderer and a transform to this gameobject. We still do not have a camera in our scene so add this too and position it so you can see the tilemap:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step7.png]]
 
 Our component also needs a camera to figure out where the mouse button was clicked so drag this camera to this property:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step8.png]]
 
 Thats it now run the game and when you click somewhere it will start to move to that position.
+
+A similar setup can also be found in the source here: https://github.com/Barsonax/Pathfindax/tree/develop/Data/PathFollowerExample
