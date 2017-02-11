@@ -17,7 +17,9 @@ Alternatively you could do this manually by using addreference and browse to the
 In your component add the following code now:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step5.png]]
 
-This will request a path when you click with the mouse button and when that path is solved it will start following it. Now add your component to a new gameobject:
+This will request a path when you click with the mouse button and when that path is solved it will start following it. The TimeBetweenMovements property can be used to slow down the movement so you can better see where it moves. The AgentSize property can be used to calculate a path for a agent that is bigger than 1 node. So a AgentSize of 3 would mean the agent occupies 3 nodes and wont fit in a gap of 1 node.
+
+Now add your component to a new gameobject:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step6.png]]
 
 Also since its nice to actually see something and we need a position add a spriterenderer and a transform to this gameobject. We still do not have a camera in our scene so add this too and position it so you can see the tilemap:
