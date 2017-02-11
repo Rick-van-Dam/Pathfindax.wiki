@@ -1,13 +1,28 @@
 First create a tilemap:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step1.png]]
 
+Then add a TilemapNodeGridGenerator and a AStarPathfinderComponent.
+[[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step2.png]]
+
+The TilemapNodeGridGenerator will generate a nodegrid based upon the collisions in your tilemap. The AStarPathfinderComponent will use this nodegrid to do its pathfinding. Note that if you want to use agents with different sizes then you have to fill in the MaxCalculatedClearance in the TilemapNodeGridGenerator:
+[[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step3.png]]
+
+Now we have the basic scene setup we can move on to some coding. First thing you have to do when you open your project in visual studio is to add references to Pathfindax. You can do this by using nuget:
+[[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step4.png]]
 
 
+In your component add the following code now:
+[[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step5.png]]
 
-Pathfindax has built in support for duality and the tilemap plugin. The AStarPathfinderComponent can be used to enable pathfinding in your game. The easiest way to currently supply a nodegrid is to use the tilemaps. Simply drop a TilemapNodeGridGenerator component on a gameobject and it will search for any tilemaps in its children and generate a nodegrid for you. You can then drop a AStarPathfinderComponent on that same gameobject and it will get the nodegrid from the TilemapNodeGridGenerator. The pathfinder will now work and you can request paths from it. Do note that you have to wait till after the 2th frame before you can request a path.
+This will request a path when you click with the mouse button and when that path is solved it will start following it. Now add your component to a new gameobject:
+[[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step6.png]]
 
-If you are not using the tilemap plugin you currently have to create the nodegrid yourself.
+Also since its nice to actually see something and we need a position add a spriterenderer and a transform to this gameobject.
 
-The pathfinder is not accessed directly but by using the RequestPath method of the PathfinderProxy class. If you are only using 1 pathfinder in your scene then you won't need to provide a id as it will find it automatically.
+We still do not have a camera in our scene so add this too and position it so you can see the tilemap:
+[[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step7.png]]
 
-Since finding the path is asynchronously (and multi threaded) so it wont block your game callbacks are used to supply you with the CompletedPath. If no path was found the Path variable will be null.
+Our component also needs a camera to figure out where the mouse button was clicked so drag this camera to this property:
+[[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step8.png]]
+
+Thats it now run the game and when you click somewhere it will start to move to that position.
