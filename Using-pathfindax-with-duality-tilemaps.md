@@ -17,17 +17,6 @@ Alternatively you could do this manually by using addreference and browse to the
 In your component add the following code now:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step5.png]]
 '''cs
-using System.Linq;
-using Duality.Components;
-using Duality.Components.Renderers;
-using Duality.Input;
-using Duality.Plugins.Pathfindax.PathfindEngine;
-using Pathfindax.Nodes;
-using Pathfindax.PathfindEngine;
-using Pathfindax.Primitives;
-
-namespace Duality.Plugins.Pathfindax.Examples.Components
-{
 	public class PathFollowerComponent : Component, ICmpUpdatable, ICmpInitializable
 	{
 		public int TimeBetweenMovements { get; set; }
