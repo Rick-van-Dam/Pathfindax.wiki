@@ -3,7 +3,7 @@ This tutorial assumes you know how duality tilemaps work. If you do not know thi
 First create a tilemap. Be sure to add some collision here:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step1.png]]
 
-Then add a TilemapNodeGridGenerator and a AStarPathfinderComponent.
+Then add a TilemapNodeGridGenerator and a AStarGridPathfinderComponent.
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step2.png]]
 
 The TilemapNodeGridGenerator will generate a nodegrid based upon the collisions in your tilemap. The AStarPathfinderComponent will use this nodegrid to do its pathfinding. Note that if you want to use agents with different sizes then you have to fill in the MaxCalculatedClearance in the TilemapNodeGridGenerator:
