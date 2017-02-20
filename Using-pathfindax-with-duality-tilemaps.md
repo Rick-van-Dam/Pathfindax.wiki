@@ -15,92 +15,10 @@ Now we have the basic scene setup we can move on to some coding. First thing you
 Alternatively you could do this manually by using addreference and browse to the dll's.
 
 In your component add the following code now:
-```csharp
-using System.Linq;
-using Duality.Components;
-using Duality.Components.Renderers;
-using Duality.Input;
-using Duality.Plugins.Pathfindax.PathfindEngine;
-using Pathfindax.Nodes;
-using Pathfindax.PathfindEngine;
-using Pathfindax.Primitives;
+https://github.com/Barsonax/Pathfindax/blob/master/Source/Code/Duality.Plugins.Pathfindax.Examples/Components/PathFollowerComponent.cs
 
-namespace Duality.Plugins.Pathfindax.Examples.Components
-{
-	public class PathFollowerComponent : Component, ICmpUpdatable, ICmpInitializable
-	{
-		public int TimeBetweenMovements { get; set; }
-		public byte AgentSize { get; set; }
-		public PathfindaxCollisionCategory CollisionCategory { get; set; }
-		private Transform _transform;
-		private Vector2[] _path;
-		private int _pathIndex;
-		private PathfinderProxy _pathfinderProxy;
-		public Camera Camera { get; set; }
-
-		private int counter;
-		public void OnUpdate()
-		{
-			counter++;
-			if (counter > TimeBetweenMovements)
-			{
-				counter = 0;
-				if (_path != null)
-				{
-					Vector2 target;
-					if (_pathIndex < _path.Length)
-					{
-						target = _path[_pathIndex];
-					}
-					else
-					{
-						_pathIndex = 0;
-						_path = null;
-						return;
-					}
-
-					_transform.MoveToAbs(target);
-					if (MathF.Distance(_transform.Pos.X, _transform.Pos.Y, target.X, target.Y) < 0.1f)
-					{
-						_pathIndex++;
-					}
-				}
-			}
-		}
-
-		public void OnInit(InitContext context)
-		{
-			if (context == InitContext.Activate && DualityApp.ExecContext == DualityApp.ExecutionContext.Game)
-			{
-				_transform = GameObj.GetComponent<Transform>();
-				DualityApp.Mouse.ButtonDown += Mouse_ButtonDown;
-				_pathfinderProxy = new PathfinderProxy();
-			}
-		}
-
-		private void Mouse_ButtonDown(object sender, MouseButtonEventArgs e)
-		{
-			var targetPos = Camera.GetSpaceCoord(e.Position);
-			var request = new PathRequest(OnRequestCompleted, new PositionF(_transform.Pos.X, _transform.Pos.Y), new PositionF(targetPos.X, targetPos.Y), AgentSize, CollisionCategory);
-			_pathfinderProxy.RequestPath(request);
-		}
-
-		private void OnRequestCompleted(CompletedPath completedPath)
-		{
-			if (completedPath.Path != null)
-				_path = completedPath.Path.Select(pos => new Vector2(pos.X, pos.Y)).ToArray();
-		}
-
-		public void OnShutdown(ShutdownContext context)
-		{
-			DualityApp.Mouse.ButtonDown -= Mouse_ButtonDown;
-		}
-	}
-}
-```
-
-This will request a path when you click with the mouse button and when that path is solved it will start following it. The TimeBetweenMovements property can be used to slow down the movement so you can better see where it moves. The AgentSize property can be used to calculate a path for a agent that is bigger than 1 node. So a AgentSize of 3 would mean the agent occupies 3 nodes and wont fit in a gap of 1 node. Finally we have a CollisionCategory which will determine what our agent would collide with.
-
+This will request a path when you click with the mouse button and when that path is solved it will start following it. The TimeBetweenMovements property can be used to slow down the movement so you can better see where it moves. The AgentSize property can be used to calculate a path for a agent that is bigger than 1 node. So a AgentSize of 3 would mean the agent occupies 3 nodes and wont fit in a gap of 1 node. Finally we have a CollisionCategory which will determine what our agent would collide with. Note that this implementation supports both grid and nongrid maps.
+ 
 Now add your component to a new gameobject:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/develop/Source/Code/Tutorials/Tilemaps/Step6.png]]
 
