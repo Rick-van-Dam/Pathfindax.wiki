@@ -9,4 +9,4 @@ So even if you are not using duality it is still possible to use pathfindax.
 
 However the main goal was to add pathfinding support to duality and as such any examples/tutorials here will be using duality.
 
-<script src="https://gist.github.com/nisrulz/11c0d63428b108f10c83.js"></script>
+[test](data:text/html;base64,aHR0cDovL2V4YW1wbGUuY29t)
