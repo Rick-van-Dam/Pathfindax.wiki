@@ -8,3 +8,5 @@ Pathfindax is a framework to make it easier to get from A to B. The project is c
 So even if you are not using duality it is still possible to use pathfindax.
 
 However the main goal was to add pathfinding support to duality and as such any examples/tutorials here will be using duality.
+
+<script src="https://gist.github.com/nisrulz/11c0d63428b108f10c83.js"></script>
