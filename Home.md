@@ -9,4 +9,4 @@ So even if you are not using duality it is still possible to use pathfindax.
 
 However the main goal was to add pathfinding support to duality and as such any examples/tutorials here will be using duality.
 
-data:https://github.com/Barsonax/Pathfindax/wiki/Making-your-own-pathfinder
+<script src="http://gist-it.appspot.com/http://github.com/$file"></script>
