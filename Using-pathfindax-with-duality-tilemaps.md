@@ -8,7 +8,7 @@ First create a tilemap. To make it more interesting be sure to add some collisio
 Then add a ```TilemapNodeGridGenerator``` and a ```AStarGridPathfinderComponent```.
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step2.png]]
 
-The ```TilemapNodeGridGenerator``` will generate a nodegrid based upon the collisions in your tilemap. The AStarPathfinderComponent will use this nodegrid to do its pathfinding. Note that if you want to use agents with different sizes then you have to fill in the MaxCalculatedClearance in the TilemapNodeGridGenerator:
+The ```TilemapNodeGridGenerator``` will generate a nodegrid based upon the collisions in your tilemap. The ```AStarPathfinderComponent``` will use this nodegrid to do its pathfinding. Note that if you want to use agents with different sizes then you have to fill in the MaxCalculatedClearance in the TilemapNodeGridGenerator:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step3.png]]
 
 Now we have the basic scene setup we can move on to some coding. First thing you have to do when you open your project in visual studio is to add references to Pathfindax. You can do this by using nuget:
