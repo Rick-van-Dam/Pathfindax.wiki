@@ -1,6 +1,8 @@
-This tutorial assumes you know how duality tilemaps work. If you do not know this then follow this tutorial first: https://github.com/AdamsLair/duality/wiki/Tilemaps
+This tutorial assumes you have some basic knowledge of how duality tilemaps work. If you do not then follow this tutorial first: https://github.com/AdamsLair/duality/wiki/Tilemaps
 
-First create a tilemap. Be sure to add some collision here:
+Before continuing ensure you have installed `Duality.Plugins.Pathfindax.Tilemaps.core` through the duality package manager.  
+
+First create a tilemap. To make it more interesting be sure to add some collision too:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step1.png]]
 
 Then add a TilemapNodeGridGenerator and a AStarGridPathfinderComponent.
