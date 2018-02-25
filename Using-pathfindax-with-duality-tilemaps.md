@@ -5,10 +5,10 @@ Before continuing ensure you have installed `Duality.Plugins.Pathfindax.Tilemaps
 First create a tilemap. To make it more interesting be sure to add some collision too:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step1.png]]
 
-Then add a TilemapNodeGridGenerator and a AStarGridPathfinderComponent.
+Then add a ```TilemapNodeGridGenerator``` and a ```AStarGridPathfinderComponent```.
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step2.png]]
 
-The TilemapNodeGridGenerator will generate a nodegrid based upon the collisions in your tilemap. The AStarPathfinderComponent will use this nodegrid to do its pathfinding. Note that if you want to use agents with different sizes then you have to fill in the MaxCalculatedClearance in the TilemapNodeGridGenerator:
+The ```TilemapNodeGridGenerator``` will generate a nodegrid based upon the collisions in your tilemap. The AStarPathfinderComponent will use this nodegrid to do its pathfinding. Note that if you want to use agents with different sizes then you have to fill in the MaxCalculatedClearance in the TilemapNodeGridGenerator:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step3.png]]
 
 Now we have the basic scene setup we can move on to some coding. First thing you have to do when you open your project in visual studio is to add references to Pathfindax. You can do this by using nuget:
@@ -24,7 +24,7 @@ This will request a path when you click with the mouse button and when that path
 Now add your component to a new gameobject:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step6.png]]
 
-Also since its nice to actually see something and we need a position add a spriterenderer and a transform to this gameobject. We still do not have a camera in our scene so add this too and position it so you can see the tilemap:
+Also since its nice to actually see something and we need a position add a ```SpriteRenderer``` and a ```Transform``` to this gameobject. We still do not have a ```Camera``` in our scene so add this too and position it so you can see the tilemap:
 [[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step7.png]]
 
 Our component also needs a camera to figure out where the mouse button was clicked so drag this camera to this property:
