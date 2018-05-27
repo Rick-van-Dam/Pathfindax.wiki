@@ -112,7 +112,8 @@ We still need to do some things to make the 'PathFollower' component actually wo
 - Set the 'PathfinderComponent' property by giving it a reference to the 'AstarPathfinderComponent' we added earlier.
 - Currently the gameobject we just added is invisible. To make it visible add a `SpriteRenderer` component to it. This will also add a 'Transform' component.
  
-Thats it now run the game and when you click somewhere it will calculate a path and use that path to move to that position.
+# Running the game
+Now run the game and click somewhere. It will calculate a path to the place you clicked and use that path to move to that position (if possible).
 
 A similar setup can also be found in the source here: 
 https://github.com/Barsonax/Pathfindax/tree/master/Data/PathFollowerExample
