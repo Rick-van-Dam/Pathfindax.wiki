@@ -1,14 +1,20 @@
-This tutorial was updated to work with pathfindax 2.2.1
+# Using pathfindax with duality tilemaps
+This tutorial was updated to work with pathfindax 2.2.1 on 2018-05-27. Using newer versions is possible but there might be slight changes.
 
 The tutorial assumes the following things:
 - You have followed the tilemap tutorial which can be found [here](https://adamslair.github.io/duality-docs/pages/v2/Tilemaps.html)
 - You know how to install a duality plugin. This is also covered in the tilemaps tutorial.
+- You have some basic knowledge of how to use duality such as adding gameobjects or components.
+
+# Setup
 
 The first step is to install `Duality.Plugins.Pathfindax.Tilemaps.core` and `Tilemaps (Editor)` through the duality package manager.
 
 Now the plugins are installed we first need to create a `Tilemap`. You can use a similar setup as in the tilemaps tutorial for this.
 
 Note: for pathfinding to work the tilemap must have a tileset
+
+# Adding the Pathfinder
 
 Before adding the pathfinder to the tilemap we need to convert the tilemap data into something the pathfinder can understand. The `TilemapNodeGridGenerator` can do this for us. It will search for any `TilemapCollider` components on its gameobject or in a child of its gameobject and will use that as a input to generate a nodegrid. It can be found here:
 
@@ -19,6 +25,8 @@ The next step is to add a pathfinder component to the tilemap. For this tutorial
 ![image](https://user-images.githubusercontent.com/19387223/40584779-6ba3ae5e-61a7-11e8-801b-9f77643ba5d9.png)
 
 Note: Adding a `AstarPathfinderComponent` before you added a `TilemapNodeGridGenerator` can cause a exception
+
+# Adding the PathFollower
 
 Now we have the basic scene setup we can move on to some coding. First thing you have to do when you open your project in visual studio is to add references to Pathfindax. You can do this by with nuget or by adding it as a dll reference.
 
