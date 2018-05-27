@@ -1,4 +1,4 @@
-# Using pathfindax with duality tilemaps
+# Intro
 This tutorial was updated to work with pathfindax 2.2.1 on 2018-05-27. Using newer versions is possible but there might be slight changes.
 
 The tutorial assumes the following things:
