@@ -12,11 +12,11 @@ The first step is to install `Duality.Plugins.Pathfindax.Tilemaps.core` and `Til
 
 Now the plugins are installed we first need to create a `Tilemap`. You can use a similar setup as in the tilemaps tutorial for this.
 
-Note: for pathfinding to work the tilemap must have a tileset
+Note: for pathfinding to work the tilemap must have a tileset assigned
 
 # Adding the Pathfinder
 
-Before adding the pathfinder to the tilemap we need to convert the tilemap data into something the pathfinder can understand. The `TilemapNodeGridGenerator` can do this for us. It will search for any `TilemapCollider` components on its gameobject or in a child of its gameobject and will use that as a input to generate a nodegrid. It can be found here:
+Before adding the pathfinder to the tilemap we need to convert the tilemap data into something the pathfinder can understand. The `TilemapNodeGridGenerator` can do this for us. It will search for any `TilemapCollider` components on its gameobject or in a child of its gameobject and will use that as a input to generate a nodegrid. This means that any collisions you defined in the `Tileset` of the `Tilemap` will automatically be used when generating the nodegrid. The `TilemapNodeGridGenerator` can be found here:
 
 ![image](https://user-images.githubusercontent.com/19387223/40584802-d6debef2-61a7-11e8-8b08-661bf8cb4bf5.png)
 
