@@ -20,7 +20,7 @@ Before adding the pathfinder to the tilemap we need to convert the tilemap data 
 
 ![image](https://user-images.githubusercontent.com/19387223/40584802-d6debef2-61a7-11e8-8b08-661bf8cb4bf5.png)
 
-The next step is to add a pathfinder component to the tilemap. For this tutorial we will use the `AstarPathfinderComponent`. You can find this component here:
+The next step is to add a pathfinder component to the tilemap. For this tutorial we will use the `AstarPathfinderComponent`. Like the name already says this pathfinder uses the A* algorithm. You can find the `AstarPathfinderComponent` here:
 
 ![image](https://user-images.githubusercontent.com/19387223/40584779-6ba3ae5e-61a7-11e8-801b-9f77643ba5d9.png)
 
