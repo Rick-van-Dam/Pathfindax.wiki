@@ -106,8 +106,8 @@ Note: leaving `CollisionCategory` on 'None' will make the pathfinding to ignore 
 Rebuild the project and add your component to a new gameobject:
 ![image](https://user-images.githubusercontent.com/19387223/40584968-faef3468-61aa-11e8-9ee6-0be7541fd693.png)
 
-We still need to do some thing to make the 'PathFollower' component actually work:
-- Make sure you have a 'Camera' component in your scene and set the 'Camera' property of the 'PathFollower' component. When you run and the and click somewhere it uses this 'Camera' component for transforming the click position to a position in the world.
+We still need to do some things to make the 'PathFollower' component actually work:
+- Make sure you have a 'Camera' component in your scene and set the 'Camera' property of the 'PathFollower' component. When you run the game and click somewhere it uses this 'Camera' component for transforming the click position to a position in the world.
 - Set the 'PathfinderComponent' property by giving it a reference to the 'AstarPathfinderComponent' we added earlier.
 - Currently the gameobject we just added is invisible. To make it visible add a `SpriteRenderer` component to it. This will also add a 'Transform' component.
  
