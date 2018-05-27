@@ -1,34 +1,108 @@
-This tutorial assumes you have some basic knowledge of how duality tilemaps work. If you do not then follow this tutorial first: https://github.com/AdamsLair/duality/wiki/Tilemaps
+This tutorial was updated to work with pathfindax 2.2.1
 
-Before continuing ensure you have installed `Duality.Plugins.Pathfindax.Tilemaps.core` through the duality package manager.  
+The tutorial assumes the following things:
+- You have followed the tilemap tutorial which can be found [here](https://adamslair.github.io/duality-docs/pages/v2/Tilemaps.html)
+- You know how to install a duality plugin. This is also covered in the tilemaps tutorial.
 
-First create a ```Tilemap```. To make it more interesting be sure to add some collision too:
-[[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step1.png]]
+The first step is to install `Duality.Plugins.Pathfindax.Tilemaps.core` and `Tilemaps (Editor)` through the duality package manager.
 
-Then add a ```TilemapNodeGridGenerator``` and a ```AStarGridPathfinderComponent```.
-[[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step2.png]]
+Now the plugins are installed we first need to create a `Tilemap`. You can use a similar setup as in the tilemaps tutorial for this.
 
-The ```TilemapNodeGridGenerator``` will generate a nodegrid based upon the collisions in your tilemap. The ```AStarPathfinderComponent``` will use this nodegrid to do its pathfinding.
+Note: for pathfinding to work the tilemap must have a tileset
 
-Now we have the basic scene setup we can move on to some coding. First thing you have to do when you open your project in visual studio is to add references to Pathfindax. You can do this by using nuget:
-[[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step4.png]]
+Before adding the pathfinder to the tilemap we need to convert the tilemap data into something the pathfinder can understand. The `TilemapNodeGridGenerator` can do this for us. It will search for any `TilemapCollider` components on its gameobject or in a child of its gameobject and will use that as a input to generate a nodegrid. It can be found here:
 
-Alternatively you could do this manually by using addreference and browse to the dll's.
+![image](https://user-images.githubusercontent.com/19387223/40584802-d6debef2-61a7-11e8-8b08-661bf8cb4bf5.png)
 
-In your component add the following code now:
-https://github.com/Barsonax/Pathfindax/blob/master/Source/Code/Duality.Plugins.Pathfindax.Examples/Components/PathFollowerComponent.cs
+The next step is to add a pathfinder component to the tilemap. For this tutorial we will use the `AstarPathfinderComponent`. You can find this component here:
 
-This will request a path when you click with the mouse button and when that path is solved it will start following it. The ```AgentSize``` property will determine the size of the agent so a ```AgentSize``` of 3 would mean the agent occupies 3 nodes and wont fit in a gap thats just 1 node big. Finally we have a ```CollisionCategory``` which will determine what our agent would collide with.
+![image](https://user-images.githubusercontent.com/19387223/40584779-6ba3ae5e-61a7-11e8-801b-9f77643ba5d9.png)
+
+Note: Adding a `AstarPathfinderComponent` before you added a `TilemapNodeGridGenerator` can cause a exception
+
+Now we have the basic scene setup we can move on to some coding. First thing you have to do when you open your project in visual studio is to add references to Pathfindax. You can do this by with nuget or by adding it as a dll reference.
+
+After the references are installed create a new class named 'PathFollowerComponent' and paste in the following code:
+```cs
+using Duality;
+using Duality.Components;
+using Duality.Editor;
+using Duality.Input;
+using Duality.Plugins.Pathfindax.Components;
+using Pathfindax.Nodes;
+using Pathfindax.Paths;
+using Pathfindax.Utils;
+
+namespace Duality_
+{
+	public class PathFollowerComponent : Component, ICmpUpdatable, ICmpInitializable, IPathProvider
+	{
+		[EditorHintRange(0, float.MaxValue)]
+		public float MovementSpeed { get; set; } = 1f;
+		[EditorHintRange(1, byte.MaxValue)]
+		public byte AgentSize { get; set; }
+
+		public PathfindaxCollisionCategory CollisionCategory { get; set; }
+		public Camera Camera { get; set; }
+
+
+		public IPath Path
+		{
+			get => _path;
+			private set => _path = value;
+		}
+
+		[DontSerialize]
+		private IPath _path;
+
+		public AstarPathfinderComponent PathfinderComponent { get; set; }
+
+		void ICmpInitializable.OnInit(InitContext context)
+		{
+			if (context == InitContext.Activate && DualityApp.ExecContext == DualityApp.ExecutionContext.Game)
+			{
+				DualityApp.Mouse.ButtonDown += Mouse_ButtonDown;
+			}
+		}
+
+		void ICmpInitializable.OnShutdown(ShutdownContext context)
+		{
+			DualityApp.Mouse.ButtonDown -= Mouse_ButtonDown;
+		}
+
+		void ICmpUpdatable.OnUpdate()
+		{
+			if (Path != null)
+			{
+				var heading = Path.GetHeading(GameObj.Transform.Pos);
+				if (heading.Length <= MovementSpeed)
+					Path.NextWaypoint();
+				GameObj.Transform.MoveBy(PathfindaxMathF.Clamp(heading.Normalized * Time.TimeMult * MovementSpeed, heading.Length));
+			}
+		}
+
+		private async void Mouse_ButtonDown(object sender, MouseButtonEventArgs e)
+		{
+			var targetPos = Camera.GetSpaceCoord(e.Position);
+			var request = PathfinderComponent.Pathfinder.RequestPath(GameObj.Transform.Pos, targetPos, CollisionCategory, AgentSize);
+			Path = await request;
+		}
+	}
+}
+```
+
+This will request a path when you click with the mouse button and when that path is solved it will start following it. The `AgentSize` property will determine the size of the agent so a `AgentSize` of 3 would mean the agent occupies 3 nodes and wont fit in a gap thats just 1 node big. Finally we have a `CollisionCategory` which will determine what our agent would collide with.
+
+Note: leaving `CollisionCategory` on 'None' will make the pathfinding to ignore all collisions.
  
-Now add your component to a new gameobject:
-[[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step6.png]]
+Rebuild the project and add your component to a new gameobject:
+![image](https://user-images.githubusercontent.com/19387223/40584968-faef3468-61aa-11e8-9ee6-0be7541fd693.png)
 
-Also since its nice to actually see something and we need a position add a ```SpriteRenderer``` and a ```Transform``` to this gameobject. We still do not have a ```Camera``` in our scene so add this too and position it so you can see the tilemap:
-[[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step7.png]]
-
-Our component also needs a reference to the ```Camera``` component since it subscribes to the ButtonDown event of the ```Camera```.
-[[https://raw.githubusercontent.com/Barsonax/Pathfindax/master/Source/Code/Tutorials/Tilemaps/Step8.png]]
-
+We still need to do some thing to make the 'PathFollower' component actually work:
+- Make sure you have a 'Camera' component in your scene and set the 'Camera' property of the 'PathFollower' component. When you run and the and click somewhere it uses this 'Camera' component for transforming the click position to a position in the world.
+- Set the 'PathfinderComponent' property by giving it a reference to the 'AstarPathfinderComponent' we added earlier.
+- Currently the gameobject we just added is invisible. To make it visible add a `SpriteRenderer` component to it. This will also add a 'Transform' component.
+ 
 Thats it now run the game and when you click somewhere it will start to move to that position.
 
 A similar setup can also be found in the source here: https://github.com/Barsonax/Pathfindax/tree/master/Data/PathFollowerExample
