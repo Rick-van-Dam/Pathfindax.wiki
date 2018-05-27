@@ -103,7 +103,7 @@ This will request a path when you click with the mouse button and when that path
 
 Note: leaving `CollisionCategory` on 'None' will make the pathfinding to ignore all collisions.
  
-Rebuild the project and add your component to a new gameobject:
+Rebuild the project and add the `PathFollowerComponent` we just coded to a new gameobject:
 ![image](https://user-images.githubusercontent.com/19387223/40584968-faef3468-61aa-11e8-9ee6-0be7541fd693.png)
 
 We still need to do some things to make the 'PathFollower' component actually work:
